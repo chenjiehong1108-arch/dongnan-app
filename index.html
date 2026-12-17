@@ -11,7 +11,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#1e3a5f">
 
-  <!-- iPhone / Android 桌面圖示（對應 icon.png.jpg） -->
+  <!-- iPhone / Android 桌面圖示 -->
   <link rel="apple-touch-icon" sizes="180x180" href="icon.png.jpg">
   <link rel="icon" type="image/jpeg" sizes="192x192" href="icon.png.jpg">
   <link rel="icon" type="image/jpeg" sizes="512x512" href="icon.png.jpg">
@@ -19,12 +19,25 @@
 
   <script>
     const GAS_URL = "https://script.google.com/macros/s/AKfycbwpcQ3_z5sIwONB5JPZOl07sIcDdS8K4yxER3C24wZM_OZh9swDU1IBX8IIYD6YlkYz5g/exec";
-   window.location.replace(GAS_URL);
+
+    // 判斷是否從「手機主畫面捷徑 (App模式)」點開
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+    if (isStandalone) {
+      // 從桌面點開：立刻自動跳轉進查假系統
+      window.location.replace(GAS_URL);
+    }
   </script>
 </head>
-<body style="font-family: sans-serif; text-align: center; padding-top: 35vh;">
-  <p>正在開啟「東南查假」系統...</p>
-  <p><a id="manual-link" href="#">若未自動跳轉，請點此進入</a></p>
+<body style="font-family: sans-serif; text-align: center; padding: 15vh 24px 0; line-height: 1.6; color: #333;">
+  <img src="icon.png.jpg" alt="東南查假" style="width: 110px; height: 110px; border-radius: 22px; margin-bottom: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+  <h2 style="margin: 0 0 12px;">東南查假</h2>
+  <p style="margin: 0 0 24px; color: #555;">
+    請點瀏覽器下方的 <strong>分享 → 加入主畫面</strong><br>
+    下次直接點桌面圖示即可自動進入系統！
+  </p>
+  <a id="manual-link" href="#" style="display: inline-block; background: #1e3a5f; color: #fff; padding: 12px 28px; border-radius: 8px; text-decoration: none; font-weight: bold;">直接進入查假系統</a>
+
   <script>
     document.getElementById("manual-link").href = GAS_URL;
   </script>
